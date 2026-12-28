@@ -417,7 +417,6 @@
       min-height: 18px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -603,14 +602,13 @@
     <div class="actions">
       <button class="action-btn copy-btn" type="button" onclick="copyText(window.location.href, 'تم نسخ رابط الموقع بنجاح! 📋')">🔗 نسخ الرابط</button>
       <button class="action-btn like-btn" id="likeBtn" type="button" onclick="toggleLike()">
-        ❤️ دعم (<span id="likes">1248</span>)
+        ❤️ دعم (<span id="likes">0</span>)
       </button>
     </div>
 
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
 
-  <!-- Modal: Mods Coming Soon -->
   <div class="modal-backdrop" id="modsModal" onclick="backdropClose(event, 'modsModal')">
     <div class="modal">
       <div class="modal-head">
@@ -626,7 +624,6 @@
     </div>
   </div>
 
-  <!-- Modal: QR Zoom -->
   <div class="modal-backdrop" id="qrModal" onclick="backdropClose(event, 'qrModal')">
     <div class="modal">
       <div class="modal-head">
@@ -640,7 +637,6 @@
     </div>
   </div>
 
-  <!-- Modal: Mini Game -->
   <div class="modal-backdrop" id="gameModal" onclick="backdropClose(event, 'gameModal')">
     <div class="modal">
       <div class="modal-head">
@@ -662,17 +658,16 @@
   </div>
 
   <script>
-    const COUNTER_NS = "turbo_links_official_v1";
+    const COUNTER_NS = "turbo_links_official_v2";
+    const VISIT_COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 ساعات قبل احتساب زيارة جديدة لنفس المتصفح
     const pageUrl = window.location.href;
 
-    // 1) QR Code generation
     const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data=${encodeURIComponent(pageUrl)}`;
     document.getElementById("qrSmall").src = qrUrl;
     document.getElementById("qrLarge").src = qrUrl;
     document.getElementById("qrDownload").href = qrUrl;
     document.getElementById("qrUrlText").textContent = pageUrl;
 
-    // 2) Real Counters (Visits + Likes) via CounterAPI with local fallback
     async function hitCounter(key, increment = true) {
       const endpoint = increment
         ? `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/up`
@@ -683,24 +678,43 @@
       return typeof data.count === "number" ? data.count : null;
     }
 
-    async function initCounters() {
-      const fallbackVisits = Number(localStorage.getItem("turbo_visits_fb") || 1) + 1;
-      localStorage.setItem("turbo_visits_fb", String(fallbackVisits));
+    function shouldCountVisit() {
+      if (sessionStorage.getItem("turbo_session_counted") === "1") return false;
+      const lastVisit = Number(localStorage.getItem("turbo_last_visit_at") || 0);
+      if (Date.now() - lastVisit < VISIT_COOLDOWN_MS) return false;
+      return true;
+    }
 
-      let visits = fallbackVisits;
+    async function initCounters() {
+      let visits = Number(localStorage.getItem("turbo_visits_cache") || 0);
+      const countThisVisit = shouldCountVisit();
+
       try {
-        const remoteVisits = await hitCounter("visits", true);
-        if (remoteVisits !== null) visits = remoteVisits;
-      } catch {}
+        const remoteVisits = await hitCounter("visits", countThisVisit);
+        if (remoteVisits !== null) {
+          visits = remoteVisits;
+          localStorage.setItem("turbo_visits_cache", String(visits));
+        }
+      } catch {
+        if (countThisVisit) {
+          visits += 1;
+          localStorage.setItem("turbo_visits_cache", String(visits));
+        }
+      }
+
+      if (countThisVisit) {
+        sessionStorage.setItem("turbo_session_counted", "1");
+        localStorage.setItem("turbo_last_visit_at", String(Date.now()));
+      }
+
       document.getElementById("visitsStat").textContent = visits.toLocaleString();
       document.getElementById("visitsBadge").textContent = `👁️ ${visits.toLocaleString()}`;
 
-      const baseLikes = 1248;
-      let likes = Number(localStorage.getItem("turbo_likes_cache") || baseLikes);
+      let likes = Number(localStorage.getItem("turbo_likes_cache") || 0);
       try {
         const remoteLikes = await hitCounter("likes", false);
         if (remoteLikes !== null) {
-          likes = baseLikes + remoteLikes;
+          likes = remoteLikes;
           localStorage.setItem("turbo_likes_cache", String(likes));
         }
       } catch {}
@@ -720,7 +734,7 @@
       document.getElementById("likeBtn").classList.add("liked");
 
       const el = document.getElementById("likes");
-      const current = Number(el.textContent.replace(/,/g, "")) || 1248;
+      const current = Number(el.textContent.replace(/,/g, "")) || 0;
       const next = current + 1;
       el.textContent = next.toLocaleString();
       localStorage.setItem("turbo_likes_cache", String(next));
@@ -728,15 +742,13 @@
       try {
         const remoteLikes = await hitCounter("likes", true);
         if (remoteLikes !== null) {
-          const total = 1248 + remoteLikes;
-          el.textContent = total.toLocaleString();
-          localStorage.setItem("turbo_likes_cache", String(total));
+          el.textContent = remoteLikes.toLocaleString();
+          localStorage.setItem("turbo_likes_cache", String(remoteLikes));
         }
       } catch {}
       showToast("تم تسجيل دعمك بنجاح! ❤️");
     }
 
-    // 3) Copy & Share
     function copyText(text, msg) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text)
@@ -771,14 +783,12 @@
       copyText(pageUrl, "تم نسخ رابط المشاركة 📋");
     }
 
-    // 4) Mods Notify
     function subscribeMods() {
       localStorage.setItem("turbo_mods_notify", "1");
       document.getElementById("notifyBtn").textContent = "✅ تم تسجيل تنبيهك";
       showToast("سننبّهك فور إطلاق موقع مودات TURBO!");
     }
 
-    // 5) Modals
     function openModal(id) {
       document.getElementById(id).classList.add("open");
     }
@@ -790,7 +800,6 @@
       if (e.target.id === id) closeModal(id);
     }
 
-    // 6) Mini Game: TURBO Reflex
     let score = 0;
     let timeLeft = 15;
     let gameTimer = null;
@@ -856,7 +865,6 @@
       placeTarget();
     });
 
-    // Toast
     let toastTimer;
     function showToast(msg) {
       const el = document.getElementById("toast");
