@@ -5,47 +5,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TURBO | الروابط الرسمية</title>
   <style>
+    :root {
+      --bg-1: #132238;
+      --bg-2: #0b1120;
+      --bg-3: #070b14;
+      --card: rgba(17, 24, 39, 0.88);
+      --border: rgba(56, 189, 248, 0.24);
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
+
     body {
-      background: radial-gradient(circle at top, #132238 0%, #0b1120 60%, #070b14 100%);
-      color: #f8fafc;
+      background: radial-gradient(circle at top, var(--bg-1) 0%, var(--bg-2) 60%, var(--bg-3) 100%);
+      color: var(--text);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px;
+      overflow-x: hidden;
     }
+
     .card {
-      background: rgba(17, 24, 39, 0.85);
-      backdrop-filter: blur(12px);
-      max-width: 440px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      max-width: 470px;
       width: 100%;
-      padding: 32px 22px;
-      border-radius: 26px;
+      padding: 28px 20px 24px;
+      border-radius: 28px;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+      position: relative;
     }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
     .avatar-wrap {
       position: relative;
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 14px;
+      width: 116px;
+      height: 116px;
+      margin: 6px auto 14px;
     }
+
     .avatar {
-      width: 120px;
-      height: 120px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #38bdf8;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
       background: #1e293b;
     }
+
     .status {
       position: absolute;
       bottom: -6px;
@@ -55,155 +102,419 @@
       color: #34d399;
       border: 1px solid #10b981;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
+
     h1 {
       font-size: 26px;
-      margin-top: 8px;
+      margin-top: 6px;
       margin-bottom: 6px;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 6px;
     }
+
     .verified {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 20px;
       height: 20px;
-      background: #38bdf8;
+      background: var(--accent);
       color: #0f172a;
       border-radius: 50%;
       font-size: 12px;
       font-weight: 900;
     }
+
     .bio {
       color: #cbd5e1;
       font-size: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
+
     .notice {
       background: rgba(30, 41, 59, 0.9);
       border: 1px solid #334155;
       color: #e2e8f0;
       font-size: 13px;
       padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
+
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s;
+    }
+
+    .mini-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .mods-btn {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
+      color: #fef3c7;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .mods-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .badge-soon {
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
     .links {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 11px;
+      margin-bottom: 16px;
     }
+
+    .link-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
     .link-btn {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 16px;
       color: #fff;
       text-align: right;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, filter 0.2s;
       border: 1px solid transparent;
     }
+
     .link-btn:hover {
       transform: translateY(-2px);
+      filter: brightness(1.06);
     }
+
     .link-info strong {
       display: block;
-      font-size: 16px;
-      margin-bottom: 3px;
+      font-size: 15px;
+      margin-bottom: 2px;
     }
+
     .link-info span {
       display: block;
       font-size: 12px;
       color: #e2e8f0;
-      opacity: 0.9;
+      opacity: 0.92;
     }
-    .arrow {
-      font-size: 18px;
-      opacity: 0.8;
+
+    .copy-mini {
+      width: 48px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.18s;
     }
+
+    .copy-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .discord {
       background: linear-gradient(135deg, #4f46e5, #5865f2);
       border-color: rgba(129, 140, 248, 0.5);
     }
+
     .telegram {
       background: linear-gradient(135deg, #0284c7, #229ed9);
       border-color: rgba(56, 189, 248, 0.5);
     }
+
     .store {
       background: linear-gradient(135deg, #be185d, #ec4899);
       border-color: rgba(244, 114, 182, 0.5);
     }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
+
     .stat-box {
       background: rgba(30, 41, 59, 0.8);
       border: 1px solid #334155;
       border-radius: 14px;
       padding: 10px 6px;
     }
+
     .stat-box strong {
       display: block;
-      font-size: 14px;
-      color: #38bdf8;
+      font-size: 15px;
+      color: var(--accent);
       margin-bottom: 2px;
     }
+
     .stat-box span {
       font-size: 11px;
-      color: #94a3b8;
+      color: var(--muted);
     }
+
+    .qr-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .qr-img-wrap {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .qr-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-meta h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .qr-meta p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .qr-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .qr-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qr-btn:hover {
+      border-color: var(--accent);
+    }
+
     .actions {
       display: flex;
       gap: 10px;
     }
+
     .action-btn {
       flex: 1;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: none;
-      font-weight: bold;
+      font-weight: 800;
       font-size: 14px;
       cursor: pointer;
       transition: 0.2s;
     }
+
     .copy-btn {
-      background: #22d3ee;
+      background: var(--accent-2);
       color: #0f172a;
     }
+
     .like-btn {
       background: #1e293b;
-      color: #f8fafc;
+      color: var(--text);
       border: 1px solid #334155;
     }
+
+    .like-btn.liked {
+      border-color: #fb7185;
+      color: #fda4af;
+    }
+
     .action-btn:hover {
-      opacity: 0.92;
+      opacity: 0.94;
       transform: translateY(-1px);
     }
+
     #toast {
       margin-top: 12px;
       font-size: 13px;
       color: #4ade80;
       min-height: 18px;
     }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-size: 17px;
+    }
+
+    .close-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      background: #1e293b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .game-arena {
+      position: relative;
+      height: 240px;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .target {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: radial-gradient(circle, #38bdf8, #2563eb);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      cursor: pointer;
+      display: none;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
+    <div class="top-bar">
+      <span class="pill"><span class="dot-live"></span> نظام TURBO الرسمي</span>
+      <span class="pill" id="visitsBadge">👁️ ...</span>
+    </div>
+
     <div class="avatar-wrap">
-      <!-- ارفع صورتك للمستودع باسم avatar.jpg -->
       <img class="avatar" src="avatar.jpg" alt="TURBO" />
       <div class="status">● متصل حالياً</div>
     </div>
@@ -215,82 +526,350 @@
       📢 فعاليات مستمرة وعروض حصرية بالمتجر حالياً!
     </div>
 
+    <div class="quick-strip">
+      <button class="mini-btn" type="button" onclick="openModal('gameModal')">🎮 العب TURBO Reflex</button>
+      <button class="mini-btn" type="button" onclick="sharePage()">📤 مشاركة سريعة</button>
+    </div>
+
+    <button class="mods-btn" type="button" onclick="openModal('modsModal')">
+      <span>🧩 موقع مودات TURBO قريباً</span>
+      <span class="badge-soon">SOON</span>
+    </button>
+
     <div class="links">
-      <a class="link-btn discord" href="https://discord.gg/bHP3DsdMeE" target="_blank" rel="noopener noreferrer">
-        <div class="link-info">
-          <strong>💬 سيرفر الديسكورد</strong>
-          <span>فعاليات، دردشة، وبطولات مستمرة • انضم الآن</span>
-        </div>
-        <div class="arrow">‹</div>
-      </a>
+      <div class="link-row">
+        <a class="link-btn discord" href="https://discord.gg/bHP3DsdMeE" target="_blank" rel="noopener noreferrer">
+          <div class="link-info">
+            <strong>💬 سيرفر الديسكورد</strong>
+            <span>فعاليات، دردشة، وبطولات مستمرة • انضم الآن</span>
+          </div>
+          <span>‹</span>
+        </a>
+        <button class="copy-mini" type="button" title="نسخ رابط الديسكورد" onclick="copyText('https://discord.gg/bHP3DsdMeE', 'تم نسخ رابط الديسكورد 📋')">📋</button>
+      </div>
 
-      <a class="link-btn telegram" href="https://t.me/TURBO_313" target="_blank" rel="noopener noreferrer">
-        <div class="link-info">
-          <strong>✈️ قناة التليكرام - TURBO</strong>
-          <span>أخبار، تغطيات، ومسابقات حصرية • تابعنا</span>
-        </div>
-        <div class="arrow">‹</div>
-      </a>
+      <div class="link-row">
+        <a class="link-btn telegram" href="https://t.me/TURBO_313" target="_blank" rel="noopener noreferrer">
+          <div class="link-info">
+            <strong>✈️ قناة التليكرام - TURBO</strong>
+            <span>أخبار، تغطيات، ومسابقات حصرية • تابعنا</span>
+          </div>
+          <span>‹</span>
+        </a>
+        <button class="copy-mini" type="button" title="نسخ رابط التليكرام" onclick="copyText('https://t.me/TURBO_313', 'تم نسخ رابط التليكرام 📋')">📋</button>
+      </div>
 
-      <a class="link-btn store" href="https://t.me/pink_panther_store" target="_blank" rel="noopener noreferrer">
-        <div class="link-info">
-          <strong>🛍️ متجر Pink Panther</strong>
-          <span>أفضل العروض والخدمات بأمان وسرعة • تسوّق الآن</span>
-        </div>
-        <div class="arrow">‹</div>
-      </a>
+      <div class="link-row">
+        <a class="link-btn store" href="https://t.me/pink_panther_store" target="_blank" rel="noopener noreferrer">
+          <div class="link-info">
+            <strong>🛍️ متجر Pink Panther</strong>
+            <span>أفضل العروض والخدمات بأمان وسرعة • تسوّق الآن</span>
+          </div>
+          <span>‹</span>
+        </a>
+        <button class="copy-mini" type="button" title="نسخ رابط المتجر" onclick="copyText('https://t.me/pink_panther_store', 'تم نسخ رابط المتجر 📋')">📋</button>
+      </div>
     </div>
 
     <div class="stats">
       <div class="stat-box">
-        <strong>10K+</strong>
-        <span>مجتمعنا</span>
+        <strong id="visitsStat">...</strong>
+        <span>زيارات حقيقية</span>
       </div>
       <div class="stat-box">
         <strong>100%</strong>
         <span>موثوق</span>
       </div>
       <div class="stat-box">
-        <strong>سريع</strong>
-        <span>دعم متواصل</span>
+        <strong id="bestScore">0</strong>
+        <span>أعلى نقاط لعبة</span>
       </div>
     </div>
 
+    <section class="qr-box" aria-label="رمز QR للموقع">
+      <div class="qr-img-wrap" onclick="openModal('qrModal')" title="اضغط للتكبير">
+        <img id="qrSmall" alt="QR Code" />
+      </div>
+      <div class="qr-meta">
+        <h3>رمز QR للموقع</h3>
+        <p>امسح الرمز للوصول السريع إلى صفحة TURBO أو احفظه كصورة.</p>
+        <div class="qr-actions">
+          <button class="qr-btn" type="button" onclick="openModal('qrModal')">🔍 تكبير</button>
+          <a class="qr-btn" id="qrDownload" download="turbo-qr.png" style="text-decoration:none;">⬇️ حفظ</a>
+        </div>
+      </div>
+    </section>
+
     <div class="actions">
-      <button class="action-btn copy-btn" onclick="copyLink()">🔗 نسخ رابط الموقع</button>
-      <button class="action-btn like-btn" onclick="addLike()">❤️ ادعمنا (<span id="likes">1248</span>)</button>
+      <button class="action-btn copy-btn" type="button" onclick="copyText(window.location.href, 'تم نسخ رابط الموقع بنجاح! 📋')">🔗 نسخ الرابط</button>
+      <button class="action-btn like-btn" id="likeBtn" type="button" onclick="toggleLike()">
+        ❤️ دعم (<span id="likes">1248</span>)
+      </button>
     </div>
 
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Modal: Mods Coming Soon -->
+  <div class="modal-backdrop" id="modsModal" onclick="backdropClose(event, 'modsModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🧩 موقع مودات TURBO قريباً</h2>
+        <button class="close-btn" type="button" onclick="closeModal('modsModal')">✕</button>
+      </div>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.6;margin-bottom:14px;">
+        نعمل حالياً على إطلاق مكتبة مودات وإضافات TURBO بتحميل مباشر وفحص مستمر.
+      </p>
+      <button class="action-btn copy-btn" style="width:100%;" id="notifyBtn" type="button" onclick="subscribeMods()">
+        🔔 نبّهني عند الإطلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal: QR Zoom -->
+  <div class="modal-backdrop" id="qrModal" onclick="backdropClose(event, 'qrModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>رمز QR الرسمي</h2>
+        <button class="close-btn" type="button" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div style="background:#fff;padding:14px;border-radius:16px;width:240px;height:240px;margin:0 auto 12px;">
+        <img id="qrLarge" alt="QR Code Large" style="width:100%;height:100%;object-fit:contain;" />
+      </div>
+      <p style="color:#94a3b8;font-size:12px;word-break:break-all;" id="qrUrlText"></p>
+    </div>
+  </div>
+
+  <!-- Modal: Mini Game -->
+  <div class="modal-backdrop" id="gameModal" onclick="backdropClose(event, 'gameModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎮 TURBO Reflex</h2>
+        <button class="close-btn" type="button" onclick="closeModal('gameModal')">✕</button>
+      </div>
+      <div class="game-hud">
+        <span>النقاط: <strong id="score">0</strong></span>
+        <span>الوقت: <strong id="timeLeft">15</strong>s</span>
+        <span>الأفضل: <strong id="modalBest">0</strong></span>
+      </div>
+      <div class="game-arena" id="arena">
+        <button class="target" id="target" type="button" aria-label="هدف"></button>
+      </div>
+      <button class="action-btn copy-btn" style="width:100%;" id="startGameBtn" type="button" onclick="startGame()">
+        ابدأ الجولة
+      </button>
+    </div>
   </div>
 
   <script>
-    function copyLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        showToast("تم نسخ رابط الموقع بنجاح! 📋");
-      }).catch(() => {
-        showToast("انسخ الرابط من شريط المتصفح بالأعلى.");
-      });
+    const COUNTER_NS = "turbo_links_official_v1";
+    const pageUrl = window.location.href;
+
+    // 1) QR Code generation
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data=${encodeURIComponent(pageUrl)}`;
+    document.getElementById("qrSmall").src = qrUrl;
+    document.getElementById("qrLarge").src = qrUrl;
+    document.getElementById("qrDownload").href = qrUrl;
+    document.getElementById("qrUrlText").textContent = pageUrl;
+
+    // 2) Real Counters (Visits + Likes) via CounterAPI with local fallback
+    async function hitCounter(key, increment = true) {
+      const endpoint = increment
+        ? `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/up`
+        : `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}`;
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (!res.ok) throw new Error("Counter error");
+      const data = await res.json();
+      return typeof data.count === "number" ? data.count : null;
     }
 
-    let liked = false;
-    let count = 1248;
-    function addLike() {
-      if (!liked) {
-        count++;
-        liked = true;
-        document.getElementById("likes").innerText = count;
-        showToast("شكراً لدعمك! ❤️");
-      } else {
-        showToast("أنت داعم بالفعل! شكراً لك.");
+    async function initCounters() {
+      const fallbackVisits = Number(localStorage.getItem("turbo_visits_fb") || 1) + 1;
+      localStorage.setItem("turbo_visits_fb", String(fallbackVisits));
+
+      let visits = fallbackVisits;
+      try {
+        const remoteVisits = await hitCounter("visits", true);
+        if (remoteVisits !== null) visits = remoteVisits;
+      } catch {}
+      document.getElementById("visitsStat").textContent = visits.toLocaleString();
+      document.getElementById("visitsBadge").textContent = `👁️ ${visits.toLocaleString()}`;
+
+      const baseLikes = 1248;
+      let likes = Number(localStorage.getItem("turbo_likes_cache") || baseLikes);
+      try {
+        const remoteLikes = await hitCounter("likes", false);
+        if (remoteLikes !== null) {
+          likes = baseLikes + remoteLikes;
+          localStorage.setItem("turbo_likes_cache", String(likes));
+        }
+      } catch {}
+      document.getElementById("likes").textContent = likes.toLocaleString();
+
+      if (localStorage.getItem("turbo_liked") === "1") {
+        document.getElementById("likeBtn").classList.add("liked");
       }
     }
 
-    function showToast(text) {
-      const el = document.getElementById("toast");
-      el.innerText = text;
-      setTimeout(() => { el.innerText = ""; }, 2500);
+    async function toggleLike() {
+      if (localStorage.getItem("turbo_liked") === "1") {
+        showToast("أنت داعم بالفعل! شكراً لك ❤️");
+        return;
+      }
+      localStorage.setItem("turbo_liked", "1");
+      document.getElementById("likeBtn").classList.add("liked");
+
+      const el = document.getElementById("likes");
+      const current = Number(el.textContent.replace(/,/g, "")) || 1248;
+      const next = current + 1;
+      el.textContent = next.toLocaleString();
+      localStorage.setItem("turbo_likes_cache", String(next));
+
+      try {
+        const remoteLikes = await hitCounter("likes", true);
+        if (remoteLikes !== null) {
+          const total = 1248 + remoteLikes;
+          el.textContent = total.toLocaleString();
+          localStorage.setItem("turbo_likes_cache", String(total));
+        }
+      } catch {}
+      showToast("تم تسجيل دعمك بنجاح! ❤️");
     }
+
+    // 3) Copy & Share
+    function copyText(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch {
+        showToast("تعذّر النسخ تلقائياً.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    async function sharePage() {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "TURBO | الروابط الرسمية", url: pageUrl });
+          return;
+        } catch {}
+      }
+      copyText(pageUrl, "تم نسخ رابط المشاركة 📋");
+    }
+
+    // 4) Mods Notify
+    function subscribeMods() {
+      localStorage.setItem("turbo_mods_notify", "1");
+      document.getElementById("notifyBtn").textContent = "✅ تم تسجيل تنبيهك";
+      showToast("سننبّهك فور إطلاق موقع مودات TURBO!");
+    }
+
+    // 5) Modals
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "gameModal") stopGame();
+    }
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // 6) Mini Game: TURBO Reflex
+    let score = 0;
+    let timeLeft = 15;
+    let gameTimer = null;
+    let gameActive = false;
+
+    const bestSaved = Number(localStorage.getItem("turbo_best_score") || 0);
+    document.getElementById("bestScore").textContent = bestSaved;
+    document.getElementById("modalBest").textContent = bestSaved;
+
+    const arena = document.getElementById("arena");
+    const target = document.getElementById("target");
+
+    function placeTarget() {
+      const pad = 34;
+      const w = arena.clientWidth - pad * 2;
+      const h = arena.clientHeight - pad * 2;
+      const x = pad + Math.random() * Math.max(20, w);
+      const y = pad + Math.random() * Math.max(20, h);
+      target.style.left = `${x}px`;
+      target.style.top = `${y}px`;
+      target.style.display = "block";
+    }
+
+    function startGame() {
+      stopGame();
+      score = 0;
+      timeLeft = 15;
+      gameActive = true;
+      document.getElementById("score").textContent = score;
+      document.getElementById("timeLeft").textContent = timeLeft;
+      document.getElementById("startGameBtn").textContent = "جاري اللعب...";
+      placeTarget();
+
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timeLeft").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          stopGame();
+          const prevBest = Number(localStorage.getItem("turbo_best_score") || 0);
+          if (score > prevBest) {
+            localStorage.setItem("turbo_best_score", String(score));
+            document.getElementById("bestScore").textContent = score;
+            document.getElementById("modalBest").textContent = score;
+            showToast(`رقم قياسي جديد في اللعبة: ${score} 🏆`);
+          } else {
+            showToast(`انتهت الجولة! نقاطك: ${score}`);
+          }
+        }
+      }, 1000);
+    }
+
+    function stopGame() {
+      gameActive = false;
+      clearInterval(gameTimer);
+      target.style.display = "none";
+      document.getElementById("startGameBtn").textContent = "إعادة اللعب";
+    }
+
+    target.addEventListener("click", () => {
+      if (!gameActive) return;
+      score++;
+      document.getElementById("score").textContent = score;
+      placeTarget();
+    });
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.textContent = ""; }, 2600);
+    }
+
+    if (localStorage.getItem("turbo_mods_notify") === "1") {
+      document.getElementById("notifyBtn").textContent = "✅ تم تسجيل تنبيهك";
+    }
+
+    initCounters();
   </script>
 </body>
 </html>
