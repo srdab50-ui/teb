@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>موقعي الشخصي</title>
+  <title>TURBO | الروابط الرسمية</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +12,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
     body {
-      background: #0f172a;
+      background: radial-gradient(circle at top, #132238 0%, #0b1120 60%, #070b14 100%);
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -21,103 +21,275 @@
       padding: 20px;
     }
     .card {
-      background: #1e293b;
-      max-width: 480px;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      max-width: 440px;
       width: 100%;
-      padding: 36px 28px;
-      border-radius: 20px;
+      padding: 32px 22px;
+      border-radius: 26px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-      border: 1px solid #334155;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 14px;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      background: #1e293b;
+    }
+    .status {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #064e3b;
+      color: #34d399;
+      border: 1px solid #10b981;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
-      color: #38bdf8;
+      font-size: 26px;
+      margin-top: 8px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
     }
-    p {
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .bio {
       color: #cbd5e1;
-      line-height: 1.7;
-      margin-bottom: 24px;
-      font-size: 16px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .notice {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 20px;
     }
     .links {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .link-btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       text-decoration: none;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
       color: #fff;
-      transition: 0.2s;
+      text-align: right;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid transparent;
     }
     .link-btn:hover {
       transform: translateY(-2px);
-      opacity: 0.95;
+    }
+    .link-info strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .link-info span {
+      display: block;
+      font-size: 12px;
+      color: #e2e8f0;
+      opacity: 0.9;
+    }
+    .arrow {
+      font-size: 18px;
+      opacity: 0.8;
     }
     .discord {
-      background: #5865f2;
+      background: linear-gradient(135deg, #4f46e5, #5865f2);
+      border-color: rgba(129, 140, 248, 0.5);
     }
     .telegram {
-      background: #229ed9;
+      background: linear-gradient(135deg, #0284c7, #229ed9);
+      border-color: rgba(56, 189, 248, 0.5);
     }
     .store {
-      background: #db2777;
+      background: linear-gradient(135deg, #be185d, #ec4899);
+      border-color: rgba(244, 114, 182, 0.5);
     }
-    .btn {
-      display: inline-block;
-      background: #38bdf8;
-      color: #0f172a;
-      text-decoration: none;
-      padding: 10px 24px;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 14px;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+    .stat-box span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 12px;
       border-radius: 12px;
-      font-weight: bold;
-      cursor: pointer;
       border: none;
-      font-size: 15px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
       transition: 0.2s;
     }
-    .btn:hover {
-      background: #7dd3fc;
+    .copy-btn {
+      background: #22d3ee;
+      color: #0f172a;
     }
-    #msg {
-      margin-top: 16px;
-      font-size: 14px;
+    .like-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .action-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    #toast {
+      margin-top: 12px;
+      font-size: 13px;
       color: #4ade80;
-      min-height: 20px;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>أهلاً بيك في موقعي!</h1>
-    <p>هذه صفحتي الشخصية على الإنترنت. تفضل بانضم إلى مجتمعي وتابع المتجر.</p>
+    <div class="avatar-wrap">
+      <!-- ارفع صورتك للمستودع باسم avatar.jpg -->
+      <img class="avatar" src="avatar.jpg" alt="TURBO" />
+      <div class="status">● متصل حالياً</div>
+    </div>
+
+    <h1>TURBO <span class="verified">✓</span></h1>
+    <p class="bio">مرحباً بكم في مجتمعي ومتجري الخاص ✨</p>
+
+    <div class="notice">
+      📢 فعاليات مستمرة وعروض حصرية بالمتجر حالياً!
+    </div>
 
     <div class="links">
       <a class="link-btn discord" href="https://discord.gg/bHP3DsdMeE" target="_blank" rel="noopener noreferrer">
-        💬 سيرفر الديسكورد
+        <div class="link-info">
+          <strong>💬 سيرفر الديسكورد</strong>
+          <span>فعاليات، دردشة، وبطولات مستمرة • انضم الآن</span>
+        </div>
+        <div class="arrow">‹</div>
       </a>
+
       <a class="link-btn telegram" href="https://t.me/TURBO_313" target="_blank" rel="noopener noreferrer">
-        ✈️ قناة التليكرام (TURBO_313)
+        <div class="link-info">
+          <strong>✈️ قناة التليكرام - TURBO</strong>
+          <span>أخبار، تغطيات، ومسابقات حصرية • تابعنا</span>
+        </div>
+        <div class="arrow">‹</div>
       </a>
+
       <a class="link-btn store" href="https://t.me/pink_panther_store" target="_blank" rel="noopener noreferrer">
-        🛍️ متجر Pink Panther
+        <div class="link-info">
+          <strong>🛍️ متجر Pink Panther</strong>
+          <span>أفضل العروض والخدمات بأمان وسرعة • تسوّق الآن</span>
+        </div>
+        <div class="arrow">‹</div>
       </a>
     </div>
 
-    <button class="btn" onclick="sayHello()">اضغط هنا</button>
-    <div id="msg"></div>
+    <div class="stats">
+      <div class="stat-box">
+        <strong>10K+</strong>
+        <span>مجتمعنا</span>
+      </div>
+      <div class="stat-box">
+        <strong>100%</strong>
+        <span>موثوق</span>
+      </div>
+      <div class="stat-box">
+        <strong>سريع</strong>
+        <span>دعم متواصل</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn copy-btn" onclick="copyLink()">🔗 نسخ رابط الموقع</button>
+      <button class="action-btn like-btn" onclick="addLike()">❤️ ادعمنا (<span id="likes">1248</span>)</button>
+    </div>
+
+    <div id="toast"></div>
   </div>
 
   <script>
-    function sayHello() {
-      document.getElementById("msg").innerText = "منور! لا تنسى الانضمام للقناة والسيرفر 🎉";
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast("تم نسخ رابط الموقع بنجاح! 📋");
+      }).catch(() => {
+        showToast("انسخ الرابط من شريط المتصفح بالأعلى.");
+      });
+    }
+
+    let liked = false;
+    let count = 1248;
+    function addLike() {
+      if (!liked) {
+        count++;
+        liked = true;
+        document.getElementById("likes").innerText = count;
+        showToast("شكراً لدعمك! ❤️");
+      } else {
+        showToast("أنت داعم بالفعل! شكراً لك.");
+      }
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.innerText = text;
+      setTimeout(() => { el.innerText = ""; }, 2500);
     }
   </script>
 </body>
