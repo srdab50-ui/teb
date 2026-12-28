@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقعي الشخصي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      border: 1px solid #334155;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .link-btn {
+      display: block;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #fff;
+      transition: 0.2s;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+    .discord {
+      background: #5865f2;
+    }
+    .telegram {
+      background: #229ed9;
+    }
+    .store {
+      background: #db2777;
+    }
+    .btn {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #7dd3fc;
+    }
+    #msg {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #4ade80;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>أهلاً بيك في موقعي!</h1>
+    <p>هذه صفحتي الشخصية على الإنترنت. تفضل بانضم إلى مجتمعي وتابع المتجر.</p>
+
+    <div class="links">
+      <a class="link-btn discord" href="https://discord.gg/bHP3DsdMeE" target="_blank" rel="noopener noreferrer">
+        💬 سيرفر الديسكورد
+      </a>
+      <a class="link-btn telegram" href="https://t.me/TURBO_313" target="_blank" rel="noopener noreferrer">
+        ✈️ قناة التليكرام (TURBO_313)
+      </a>
+      <a class="link-btn store" href="https://t.me/pink_panther_store" target="_blank" rel="noopener noreferrer">
+        🛍️ متجر Pink Panther
+      </a>
+    </div>
+
+    <button class="btn" onclick="sayHello()">اضغط هنا</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    function sayHello() {
+      document.getElementById("msg").innerText = "منور! لا تنسى الانضمام للقناة والسيرفر 🎉";
+    }
+  </script>
+</body>
+</html>
